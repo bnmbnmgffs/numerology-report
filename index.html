@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Numerology Report Generator — $24</title>
+<title>Numerology Report Generator</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;
---bg:#F1F3F2;--card:#fff;--ink:#14202B;--mute:#5A6772;--line:#D3DADC;--acc:#5B2A5E;--on:#fff;--field:#fff}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171D;--card:#18222B;--ink:#E7ECEF;--mute:#9AA8B2;--line:#2B3844;--acc:#C79BCB;--on:#10171D;--field:#10171D}}
-:root[data-theme="dark"]{--bg:#10171D;--card:#18222B;--ink:#E7ECEF;--mute:#9AA8B2;--line:#2B3844;--acc:#C79BCB;--on:#10171D;--field:#10171D}
+--bg:#0b0f19;--card:rgba(20,27,42,0.88);--ink:#eef2f7;--mute:#a6b2c2;--line:rgba(226,232,240,0.16);--acc:#b57edc;--on:#0b0f19;--field:rgba(11,15,25,0.78)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#191836 0%,var(--bg) 70%);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px}
 @media(min-width:900px){.wrap{grid-template-columns:320px 1fr;align-items:start}.panel{position:sticky;top:24px}}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.panel{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:20px}
 h1{font:600 28px/1.15 "Newsreader",Georgia,serif;margin:0 0 6px}
 .sub{color:var(--mute);margin:0 0 18px;font-size:15px}
 label{display:block;font-weight:500;font-size:14px;margin:14px 0 5px}
@@ -24,12 +24,13 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-of
 button{font:500 15px "DM Sans",sans-serif;border:0;border-radius:6px;padding:12px 16px;cursor:pointer;background:var(--acc);color:var(--on);margin-top:16px;width:100%}
 button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .msg{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.2em}
-.gate{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 24px}
+.gate{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:28px 24px}
 .gate h2{font:600 24px/1.25 "Newsreader",Georgia,serif;margin:0 0 8px}
-.price-tag{display:inline-block;font-weight:700;font-size:14px;color:var(--acc);margin-bottom:10px}
-.head{margin-bottom:6px}.head h2{font:600 26px/1.2 "Newsreader",Georgia,serif;margin:0}
+.price-tag{display:inline-block;font-weight:700;font-size:13px;letter-spacing:0.04em;color:var(--acc);margin-bottom:10px}
+.head{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:12px}
+.head h2{font:600 26px/1.2 "Newsreader",Georgia,serif;margin:0}
 .head p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.row{display:grid;grid-template-columns:76px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid var(--line)}
+.row{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:76px 1fr;gap:6px 18px;padding:22px;margin-bottom:12px}
 .num{font:600 64px/1 "Newsreader",Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
 .row h3{font:600 20px/1.3 "Newsreader",Georgia,serif;margin:0}
 .row .intro{margin:2px 0 10px;color:var(--mute);font-style:italic;font-family:"Newsreader",Georgia,serif;font-size:17px}
@@ -37,37 +38,81 @@ button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .tape{margin-top:12px;padding:8px 0 0;border-top:1px dashed var(--line);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tape b{color:var(--ink);font-weight:500}
 .foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.unlock-box{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.unlock-box input{flex:1 1 180px}
+.unlock-box button{width:auto;margin-top:0}
 @media(max-width:520px){.row{grid-template-columns:52px 1fr}.num{font-size:44px}}
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="wrap">
 <section class="panel">
   <h1>Numerology report</h1>
-  <p class="sub">Enter your details to preview your unlock option and generate your full report + PDF.</p>
+  <p class="sub">Enter your details to prepare your report and open the $24 Whop checkout.</p>
   <label for="nm">Full name at birth</label>
   <input id="nm" autocomplete="off" placeholder="e.g. Maria Isabel Santos">
   <label for="db">Date of birth</label>
   <input id="db" type="date">
   <label for="yr">Forecast year</label>
   <input id="yr" type="number" value="2027" min="2024" max="2040">
-  <button id="go">Continue to unlock ($24)</button>
+  <button id="go">GET YOUR NUMEROLOGY REPORT — $24</button>
   <button id="pdf" class="alt" hidden>Download PDF report</button>
   <div class="msg" id="msg"></div>
-  <p class="hint">Includes Life Path, Expression, Soul Urge, Personality, Personal Year &amp; calculation breakdown.</p>
+  <p class="hint">Y is counted as a consonant. Accents are ignored. Master numbers 11, 22 and 33 are kept.</p>
 </section>
 <main id="out">
   <div class="gate">
-    <div class="price-tag">ONE-TIME PAYMENT · $24</div>
-    <h2>Enter your details on the left to unlock your report</h2>
-    <p class="sub">Once you submit your name and birth date, you’ll get the button to complete the $24 payment and generate your full report.</p>
+    <div class="price-tag">ONE-TIME PAYMENT · $24 ON WHOP</div>
+    <h2>Enter your details and click Get Your Numerology Report</h2>
+    <p class="sub">You’ll go straight to Whop to complete your $24 payment, then use your post-purchase unlock code below to view and download your PDF report.</p>
+    <div class="unlock-box">
+      <input id="codeInput" type="text" placeholder="Enter Whop unlock code">
+      <button id="codeBtn" type="button">Unlock report</button>
+    </div>
   </div>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-// Replace CHECKOUT_URL with your $24 Whop / Stripe / payment link
-const CHECKOUT_URL = "https://whop.com/numerology-report-55cd/personal-numerology-report";
+// Replace with your real $24 Whop checkout URL and your buyer unlock code
+const CHECKOUT_URL = "https://whop.com/numerology-report-55cd";
+const UNLOCK_CODE = "NUM24-UNLOCK";
+
+// Starfield background
+(function initStars(){
+ const canvas=document.getElementById("stars");
+ const ctx=canvas.getContext("2d");
+ let stars=[];
+ function resize(){
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const count=Math.min(180,Math.floor((canvas.width*canvas.height)/8000));
+  stars=Array.from({length:count},()=>({
+   x:Math.random()*canvas.width,
+   y:Math.random()*canvas.height,
+   r:Math.random()*1.5+0.4,
+   a:Math.random()*0.75+0.2,
+   s:(Math.random()-0.5)*0.015
+  }));
+ }
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(const st of stars){
+   st.a+=st.s;
+   if(st.a<0.15){st.a=0.15;st.s=Math.abs(st.s)}
+   if(st.a>0.95){st.a=0.95;st.s=-Math.abs(st.s)}
+   ctx.beginPath();
+   ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(248,250,252,${st.a.toFixed(2)})`;
+   ctx.fill();
+  }
+  requestAnimationFrame(draw);
+ }
+ window.addEventListener("resize",resize);
+ resize();
+ draw();
+})();
 
 const N={
 1:["The Initiator","Independent, driven, and happiest when starting something new.","Courage, originality, and the will to go first.","Impatience and doing everything alone. Ask for help sooner."],
@@ -111,24 +156,6 @@ function build(name,dob,year){
  return{name,dob,year,items,py:{n:p.n,t:PY[p.n][0],e:PY[p.n][1],work:`Month ${m} → ${red(m,false).n}, day ${d} → ${red(d,false).n}, ${year} → ${red(year,false).n}. Total reduces to ${p.n}`},
   dobText:new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};
 }
-function showGate(draft){
- $("out").innerHTML=`<div class="gate">
-  <div class="price-tag">READY TO UNLOCK · $24 ONE-TIME</div>
-  <h2>Your numerology chart is queued for ${esc(draft.name)}</h2>
-  <p class="sub">Birth date: <b>${esc(draft.dob)}</b> · Forecast year: <b>${esc(draft.year)}</b></p>
-  <p>Unlock your full 5-part report (Life Path, Expression, Soul Urge, Personality, and Personal Year) plus step-by-step arithmetic and downloadable PDF.</p>
-  <button id="buyBtn">GET YOUR NUMEROLOGY REPORT — $24</button>
- </div>`;
- $("buyBtn").onclick=()=>{
-  sessionStorage.setItem("num_pending",JSON.stringify(draft));
-  if(CHECKOUT_URL.startsWith("http")){
-   window.location.href=CHECKOUT_URL;
-  }else{
-   // Replace this demo unlock with webhook / URL token verification after $24 payment
-   unlockReport(draft);
-  }
- };
-}
 function showReport(r){
  const rows=r.items.map(i=>`<section class="row"><div class="num">${i.n}</div><div><h3>${esc(i.label)}: ${esc(i.t)}</h3><p class="intro">${esc(i.intro)}</p><p>${esc(i.e)}</p><p><b>Strengths:</b> ${esc(i.s)}</p><p><b>Watch for:</b> ${esc(i.g)}</p><div class="tape"><b>Working</b> ${esc(i.work)}</div></div></section>`).join("");
  const py=`<section class="row"><div class="num">${r.py.n}</div><div><h3>Personal Year ${r.year}: ${esc(r.py.t)}</h3><p class="intro">Numerology reads each year as one step in a nine-year cycle.</p><p>${esc(r.py.e)}</p><div class="tape"><b>Working</b> ${esc(r.py.work)}</div></div></section>`;
@@ -148,28 +175,26 @@ function pdf(r){
  return d;
 }
 let rep=null;
-function unlockReport(draft){
- rep=build(draft.name,draft.dob,draft.year);
+function tryUnlock(){
+ const entered=($("codeInput")&&$("codeInput").value||"").trim().toUpperCase();
+ const name=$("nm").value.trim(),dob=$("db").value,year=parseInt($("yr").value,10);
+ if(entered!==UNLOCK_CODE.toUpperCase()){$("msg").textContent="Enter a valid post-purchase unlock code from Whop.";return}
+ if(clean(name).length<2||!dob||!(year>=2024)){$("msg").textContent="Enter a full name and a date of birth first.";return}
+ rep=build(name,dob,year);
  showReport(rep);
  $("msg").textContent="Report unlocked.";
 }
 $("go").onclick=()=>{
  const name=$("nm").value.trim(),dob=$("db").value,year=parseInt($("yr").value,10);
  if(clean(name).length<2||!dob||!(year>=2024)){$("msg").textContent="Enter a full name (letters only) and a date of birth.";return}
- $("msg").textContent="";
- showGate({name,dob,year});
+ window.location.href=CHECKOUT_URL;
 };
+if($("codeBtn"))$("codeBtn").onclick=tryUnlock;
 $("pdf").onclick=()=>{
  if(!rep)return;
  pdf(rep).save("numerology-report-"+clean(rep.name).toLowerCase().slice(0,20)+".pdf");
  $("msg").textContent="PDF downloaded.";
 };
-// Auto-unlock when returning from checkout with ?unlocked=1
-const params=new URLSearchParams(window.location.search);
-const saved=sessionStorage.getItem("num_pending");
-if(params.get("unlocked")==="1"&&saved){
- try{const draft=JSON.parse(saved);sessionStorage.removeItem("num_pending");$("nm").value=draft.name;$("db").value=draft.dob;$("yr").value=draft.year;unlockReport(draft);}catch(_){}
-}
 </script>
 </body>
 </html>
