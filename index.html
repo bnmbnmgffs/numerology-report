@@ -38,9 +38,6 @@ button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .tape{margin-top:12px;padding:8px 0 0;border-top:1px dashed var(--line);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tape b{color:var(--ink);font-weight:500}
 .foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
-.unlock-box{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
-.unlock-box input{flex:1 1 180px}
-.unlock-box button{width:auto;margin-top:0}
 @media(max-width:520px){.row{grid-template-columns:52px 1fr}.num{font-size:44px}}
 </style>
 </head>
@@ -49,7 +46,7 @@ button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 <div class="wrap">
 <section class="panel">
   <h1>Numerology report</h1>
-  <p class="sub">Enter your details to prepare your report and open the $24 Whop checkout.</p>
+  <p class="sub">Enter your details to continue to your $24 Whop checkout.</p>
   <label for="nm">Full name at birth</label>
   <input id="nm" autocomplete="off" placeholder="e.g. Maria Isabel Santos">
   <label for="db">Date of birth</label>
@@ -65,19 +62,13 @@ button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
   <div class="gate">
     <div class="price-tag">ONE-TIME PAYMENT · $24 ON WHOP</div>
     <h2>Enter your details and click Get Your Numerology Report</h2>
-    <p class="sub">You’ll go straight to Whop to complete your $24 payment, then use your post-purchase unlock code below to view and download your PDF report.</p>
-    <div class="unlock-box">
-      <input id="codeInput" type="text" placeholder="Enter Whop unlock code">
-      <button id="codeBtn" type="button">Unlock report</button>
-    </div>
+    <p class="sub">You’ll go straight to Whop to complete your $24 payment and access your report.</p>
   </div>
 </main>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-// Replace with your real $24 Whop checkout URL and your buyer unlock code
 const CHECKOUT_URL = "https://whop.com/numerology-report-55cd";
-const UNLOCK_CODE = "NUM24-UNLOCK";
 
 // Starfield background
 (function initStars(){
@@ -175,26 +166,27 @@ function pdf(r){
  return d;
 }
 let rep=null;
-function tryUnlock(){
- const entered=($("codeInput")&&$("codeInput").value||"").trim().toUpperCase();
- const name=$("nm").value.trim(),dob=$("db").value,year=parseInt($("yr").value,10);
- if(entered!==UNLOCK_CODE.toUpperCase()){$("msg").textContent="Enter a valid post-purchase unlock code from Whop.";return}
- if(clean(name).length<2||!dob||!(year>=2024)){$("msg").textContent="Enter a full name and a date of birth first.";return}
- rep=build(name,dob,year);
+function unlockReport(draft){
+ rep=build(draft.name,draft.dob,draft.year);
  showReport(rep);
  $("msg").textContent="Report unlocked.";
 }
 $("go").onclick=()=>{
  const name=$("nm").value.trim(),dob=$("db").value,year=parseInt($("yr").value,10);
  if(clean(name).length<2||!dob||!(year>=2024)){$("msg").textContent="Enter a full name (letters only) and a date of birth.";return}
+ sessionStorage.setItem("num_pending",JSON.stringify({name,dob,year}));
  window.location.href=CHECKOUT_URL;
 };
-if($("codeBtn"))$("codeBtn").onclick=tryUnlock;
 $("pdf").onclick=()=>{
  if(!rep)return;
  pdf(rep).save("numerology-report-"+clean(rep.name).toLowerCase().slice(0,20)+".pdf");
  $("msg").textContent="PDF downloaded.";
 };
+const params=new URLSearchParams(window.location.search);
+const saved=sessionStorage.getItem("num_pending");
+if(params.get("unlocked")==="1"&&saved){
+ try{const draft=JSON.parse(saved);sessionStorage.removeItem("num_pending");$("nm").value=draft.name;$("db").value=draft.dob;$("yr").value=draft.year;unlockReport(draft);}catch(_){}
+}
 </script>
 </body>
 </html>
