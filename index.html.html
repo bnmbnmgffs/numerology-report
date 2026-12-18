@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Numerology Report Generator — $24</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark;
+--bg:#F1F3F2;--card:#fff;--ink:#14202B;--mute:#5A6772;--line:#D3DADC;--acc:#5B2A5E;--on:#fff;--field:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171D;--card:#18222B;--ink:#E7ECEF;--mute:#9AA8B2;--line:#2B3844;--acc:#C79BCB;--on:#10171D;--field:#10171D}}
+:root[data-theme="dark"]{--bg:#10171D;--card:#18222B;--ink:#E7ECEF;--mute:#9AA8B2;--line:#2B3844;--acc:#C79BCB;--on:#10171D;--field:#10171D}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px}
+@media(min-width:900px){.wrap{grid-template-columns:320px 1fr;align-items:start}.panel{position:sticky;top:24px}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+h1{font:600 28px/1.15 "Newsreader",Georgia,serif;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+label{display:block;font-weight:500;font-size:14px;margin:14px 0 5px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+button{font:500 15px "DM Sans",sans-serif;border:0;border-radius:6px;padding:12px 16px;cursor:pointer;background:var(--acc);color:var(--on);margin-top:16px;width:100%}
+button.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.msg{font-size:13px;color:var(--mute);margin-top:10px;min-height:1.2em}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px 24px}
+.gate h2{font:600 24px/1.25 "Newsreader",Georgia,serif;margin:0 0 8px}
+.price-tag{display:inline-block;font-weight:700;font-size:14px;color:var(--acc);margin-bottom:10px}
+.head{margin-bottom:6px}.head h2{font:600 26px/1.2 "Newsreader",Georgia,serif;margin:0}
+.head p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.row{display:grid;grid-template-columns:76px 1fr;gap:6px 18px;padding:24px 0;border-top:1px solid var(--line)}
+.num{font:600 64px/1 "Newsreader",Georgia,serif;color:var(--acc);font-variant-numeric:tabular-nums}
+.row h3{font:600 20px/1.3 "Newsreader",Georgia,serif;margin:0}
+.row .intro{margin:2px 0 10px;color:var(--mute);font-style:italic;font-family:"Newsreader",Georgia,serif;font-size:17px}
+.row p{margin:0 0 8px;max-width:62ch}
+.tape{margin-top:12px;padding:8px 0 0;border-top:1px dashed var(--line);font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tape b{color:var(--ink);font-weight:500}
+.foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:520px){.row{grid-template-columns:52px 1fr}.num{font-size:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="panel">
+  <h1>Numerology report</h1>
+  <p class="sub">Enter your details to preview your unlock option and generate your full report + PDF.</p>
+  <label for="nm">Full name at birth</label>
+  <input id="nm" autocomplete="off" placeholder="e.g. Maria Isabel Santos">
+  <label for="db">Date of birth</label>
+  <input id="db" type="date">
+  <label for="yr">Forecast year</label>
+  <input id="yr" type="number" value="2027" min="2024" max="2040">
+  <button id="go">Continue to unlock ($24)</button>
+  <button id="pdf" class="alt" hidden>Download PDF report</button>
+  <div class="msg" id="msg"></div>
+  <p class="hint">Includes Life Path, Expression, Soul Urge, Personality, Personal Year &amp; calculation breakdown.</p>
+</section>
+<main id="out">
+  <div class="gate">
+    <div class="price-tag">ONE-TIME PAYMENT · $24</div>
+    <h2>Enter your details on the left to unlock your report</h2>
+    <p class="sub">Once you submit your name and birth date, you’ll get the button to complete the $24 payment and generate your full report.</p>
+  </div>
+</main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// Replace CHECKOUT_URL with your $24 Whop / Stripe / payment link
+const CHECKOUT_URL = "#checkout-24";
+
+const N={
+1:["The Initiator","Independent, driven, and happiest when starting something new.","Courage, originality, and the will to go first.","Impatience and doing everything alone. Ask for help sooner."],
+2:["The Peacemaker","Sensitive, cooperative, and gifted at reading what others need.","Diplomacy, patience, and loyalty.","Putting yourself last or avoiding conflict that needs to happen."],
+3:["The Communicator","Expressive, curious, and at ease with words, humour, and people.","Creativity, charm, and optimism.","Scattered focus, and hiding deeper feelings behind jokes."],
+4:["The Builder","Practical, steady, and committed to building things that last.","Discipline, reliability, and attention to detail.","Rigidity and overwork. Leave room for change and rest."],
+5:["The Explorer","Restless, adaptable, and energised by freedom and variety.","Versatility, quick thinking, and a love of experience.","Impulsiveness and difficulty committing."],
+6:["The Nurturer","Warm, responsible, and drawn to home, family, and service.","Care, fairness, and a talent for making people feel safe.","Over-giving and trying to fix everyone."],
+7:["The Seeker","Analytical, private, and always looking for the truth beneath the surface.","Insight, focus, and depth of thought.","Isolation and overthinking. Let people in."],
+8:["The Achiever","Ambitious, organised, and focused on results and influence.","Leadership, resilience, and a head for resources.","Workaholism, and tying self-worth to status."],
+9:["The Humanitarian","Compassionate, idealistic, and moved by the bigger picture.","Generosity, vision, and empathy.","Struggling to let go, and carrying other people’s burdens."],
+11:["The Visionary (master number)","Intuitive, inspiring, and highly sensitive to the unseen.","Insight, inspiration, and the ability to uplift others.","Nervous tension and self-doubt. Ground your ideas in routine."],
+22:["The Master Builder (master number)","A practical visionary who wants to turn big ideas into real structures.","Strategy, discipline, and large-scale thinking.","Pressure to achieve. Start small and let it grow."],
+33:["The Master Teacher (master number)","Selfless, healing, and devoted to lifting others up.","Compassion, creativity, and guidance.","Self-sacrifice. Protect your own energy."]};
+const PY={
+1:["A year of new beginnings","Start the project, make the change, take the first step. What you plant now shapes the next nine years. Be bold and independent."],
+2:["A year of patience and partnership","Progress is slower and quieter. Focus on relationships, cooperation, and details. Listen more than you push."],
+3:["A year of expression and joy","Creativity, social life, and communication move into the spotlight. Share your ideas and enjoy the people around you."],
+4:["A year of foundations","Steady work, organisation, and budgeting pay off. Build routines, health habits, and systems that last."],
+5:["A year of change and freedom","Expect surprises, travel, and new people. Stay flexible, try new things, and avoid reckless choices."],
+6:["A year of home and responsibility","Family, relationships, and community need attention. Balance caring for others with caring for yourself."],
+7:["A year of reflection","A quieter year for study, rest, and inner work. Slow down, trust your instincts, and don’t force outcomes."],
+8:["A year of achievement","Career, money, and ambition come to the front. Take charge, set targets, and handle resources wisely."],
+9:["A year of completion","Finish what’s unfinished and let go of what no longer fits. Forgive, clear space, and prepare for a new cycle."]};
+const KINDS=[["life","Life Path","Your main lesson and direction in life."],["exp","Expression","Your natural talents and how you show up in the world."],["soul","Soul Urge","What you deeply want, often beneath the surface."],["pers","Personality","The first impression you give others."]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ds=n=>String(n).split("").reduce((a,b)=>a+ +b,0);
+function red(n,master=true){const ch=[n];while(n>9&&!(master&&(n===11||n===22||n===33))){n=ds(n);ch.push(n)}return{n,ch:ch.join(" → ")}}
+const val=c=>(c.charCodeAt(0)-65)%9+1;
+const clean=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z]/g,"");
+function nameNum(letters){const sum=letters.split("").reduce((a,c)=>a+val(c),0);const r=red(sum);return{n:r.n,work:`${letters.split("").map(c=>val(c)).join("+")} = ${sum}${sum>9?" → "+r.ch.split(" → ").slice(1).join(" → "):""}`}}
+function build(name,dob,year){
+ const L=clean(name),V=L.split("").filter(c=>"AEIOU".includes(c)).join(""),C=L.split("").filter(c=>!"AEIOU".includes(c)).join("");
+ const [y,m,d]=dob.split("-").map(Number);
+ const a=red(m),b=red(d),c=red(y),s=a.n+b.n+c.n,lp=red(s);
+ const items=[{k:"life",n:lp.n,work:`Month ${m} → ${a.n}, day ${d} → ${b.n}, year ${y} → ${c.n}. ${a.n}+${b.n}+${c.n} = ${s}${s>9?" → "+lp.ch.split(" → ").slice(1).join(" → "):""}`}];
+ [["exp",L],["soul",V],["pers",C]].forEach(([k,l])=>{const r=nameNum(l);items.push({k,n:r.n,work:`${l} · ${r.work}`})});
+ items.forEach((it,i)=>{it.label=KINDS[i][1];it.intro=KINDS[i][2];it.t=N[it.n][0];it.e=N[it.n][1];it.s=N[it.n][2];it.g=N[it.n][3]});
+ const p=red(red(m,false).n+red(d,false).n+red(year,false).n,false);
+ return{name,dob,year,items,py:{n:p.n,t:PY[p.n][0],e:PY[p.n][1],work:`Month ${m} → ${red(m,false).n}, day ${d} → ${red(d,false).n}, ${year} → ${red(year,false).n}. Total reduces to ${p.n}`},
+  dobText:new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})};
+}
+function showGate(draft){
+ $("out").innerHTML=`<div class="gate">
+  <div class="price-tag">READY TO UNLOCK · $24 ONE-TIME</div>
+  <h2>Your numerology chart is queued for ${esc(draft.name)}</h2>
+  <p class="sub">Birth date: <b>${esc(draft.dob)}</b> · Forecast year: <b>${esc(draft.year)}</b></p>
+  <p>Unlock your full 5-part report (Life Path, Expression, Soul Urge, Personality, and Personal Year) plus step-by-step arithmetic and downloadable PDF.</p>
+  <button id="buyBtn">GET YOUR NUMEROLOGY REPORT — $24</button>
+ </div>`;
+ $("buyBtn").onclick=()=>{
+  sessionStorage.setItem("num_pending",JSON.stringify(draft));
+  if(CHECKOUT_URL.startsWith("http")){
+   window.location.href=CHECKOUT_URL;
+  }else{
+   // Replace this demo unlock with webhook / URL token verification after $24 payment
+   unlockReport(draft);
+  }
+ };
+}
+function showReport(r){
+ const rows=r.items.map(i=>`<section class="row"><div class="num">${i.n}</div><div><h3>${esc(i.label)}: ${esc(i.t)}</h3><p class="intro">${esc(i.intro)}</p><p>${esc(i.e)}</p><p><b>Strengths:</b> ${esc(i.s)}</p><p><b>Watch for:</b> ${esc(i.g)}</p><div class="tape"><b>Working</b> ${esc(i.work)}</div></div></section>`).join("");
+ const py=`<section class="row"><div class="num">${r.py.n}</div><div><h3>Personal Year ${r.year}: ${esc(r.py.t)}</h3><p class="intro">Numerology reads each year as one step in a nine-year cycle.</p><p>${esc(r.py.e)}</p><div class="tape"><b>Working</b> ${esc(r.py.work)}</div></div></section>`;
+ $("out").innerHTML=`<div class="head"><h2>${esc(r.name)}</h2><p>Born ${esc(r.dobText)}</p></div>${rows}${py}<p class="foot">Numerology is a traditional system for reflection and entertainment. It is not scientific, and it is not a substitute for medical, legal, or financial advice.</p>`;
+ $("pdf").hidden=false;
+}
+function pdf(r){
+ const {jsPDF}=window.jspdf,d=new jsPDF({unit:"pt",format:"a4"}),W=595,H=842,M=56,TW=W-2*M;let y=0;
+ const tx=(t,s,st,c,g)=>{d.setFont("helvetica",st);d.setFontSize(s);d.setTextColor(...c);d.splitTextToSize(t,TW).forEach(l=>{if(y+s>H-M){d.addPage();y=M}d.text(l,M,y);y+=s*1.4});y+=g};
+ d.setFillColor(91,42,94);d.rect(0,0,W,170,"F");d.setTextColor(255,255,255);
+ d.setFont("helvetica","bold");d.setFontSize(26);d.text("Your Numerology Report",M,86);
+ d.setFont("helvetica","normal");d.setFontSize(13);d.text("Prepared for "+r.name,M,114);d.text("Born "+r.dobText+"  |  "+r.year+" forecast included",M,134);
+ y=214;const ink=[20,32,43],mute=[90,103,114];
+ r.items.forEach(i=>{tx(i.label+": "+i.n+" - "+i.t,16,"bold",ink,2);tx(i.intro,10.5,"italic",mute,6);tx(i.e,11.5,"normal",ink,5);tx("Strengths: "+i.s,11.5,"normal",ink,5);tx("Watch for: "+i.g,11.5,"normal",ink,20)});
+ tx("Personal Year "+r.year+": "+r.py.n+" - "+r.py.t,16,"bold",ink,2);tx("Numerology reads each year as one step in a nine-year cycle.",10.5,"italic",mute,6);tx(r.py.e,11.5,"normal",ink,26);
+ tx("Numerology is a traditional system for reflection and entertainment. It is not scientific, and it is not a substitute for medical, legal, or financial advice.",9.5,"italic",mute,0);
+ return d;
+}
+let rep=null;
+function unlockReport(draft){
+ rep=build(draft.name,draft.dob,draft.year);
+ showReport(rep);
+ $("msg").textContent="Report unlocked.";
+}
+$("go").onclick=()=>{
+ const name=$("nm").value.trim(),dob=$("db").value,year=parseInt($("yr").value,10);
+ if(clean(name).length<2||!dob||!(year>=2024)){$("msg").textContent="Enter a full name (letters only) and a date of birth.";return}
+ $("msg").textContent="";
+ showGate({name,dob,year});
+};
+$("pdf").onclick=()=>{
+ if(!rep)return;
+ pdf(rep).save("numerology-report-"+clean(rep.name).toLowerCase().slice(0,20)+".pdf");
+ $("msg").textContent="PDF downloaded.";
+};
+// Auto-unlock when returning from checkout with ?unlocked=1
+const params=new URLSearchParams(window.location.search);
+const saved=sessionStorage.getItem("num_pending");
+if(params.get("unlocked")==="1"&&saved){
+ try{const draft=JSON.parse(saved);sessionStorage.removeItem("num_pending");$("nm").value=draft.name;$("db").value=draft.dob;$("yr").value=draft.year;unlockReport(draft);}catch(_){}
+}
+</script>
+</body>
+</html>
